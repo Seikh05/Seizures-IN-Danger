@@ -1,10 +1,18 @@
 # Seizures-IN-Danger
 
-## FPGA-Accelerated Real-Time Epileptic Seizure Detection on PYNQ-Z2
+## FPGA-Accelerated Transformer Architecture for Real-Time Epileptic Seizure Detection from EEG
 
 PMEC, Dept. of ETC, Group 2(A) - supervisor Dr. Raghunandan Swain
 
-Transformer seizure detector (CHB-MIT, 23-channel EEG) on a PYNQ-Z2 (Zynq-7020, xc7z020clg400-1):
+Board-independent FPGA deployment of a Transformer seizure detector (CHB-MIT, 23-channel EEG).
+
+| Board | Status |
+|---|---|
+| PYNQ-Z2 (Zynq-7020, xc7z020clg400-1) | Implemented and measured: everything in this repository |
+| ZedBoard (Zynq-7000) | Planned, for a direct comparison with related work |
+| Other Zynq-7000 boards | Planned |
+
+Current implementation on the PYNQ-Z2:
 Morlet-wavelet features on the ARM core, Transformer in the FPGA (Vitis HLS IP, 16-bit fixed point, 100 MHz).
 
 ## Contents
