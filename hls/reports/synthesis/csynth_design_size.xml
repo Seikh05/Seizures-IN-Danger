@@ -1,0 +1,59 @@
+<design_size title="Design Size Report">
+    <item name="Total Instructions per Compilation Phase">
+        <table>
+            <keys size="4">Phase, Step, Instructions, Description</keys>
+            <column name="Compile/Link">, 36508, After all functions are compiled and linked into a single design</column>
+            <column name="">, , </column>
+            <column name="Unroll/Inline">, , After user unroll and inline pragmas are applied</column>
+            <column name="">(1) unroll, 12030, user unroll pragmas are applied</column>
+            <column name="">(2) simplification,  6962, simplification of applied user unroll pragmas</column>
+            <column name="">(3) inline,  6670, user inline pragmas are applied</column>
+            <column name="">(4) simplification,  6323, simplification of applied user inline pragmas</column>
+            <column name="">, , </column>
+            <column name="Array/Struct">, , After user array partition and struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(1) array partition,  9842, user array partition pragmas are applied</column>
+            <column name="">(2) simplification,  7742, simplification of applied user array partition &amp; struct aggregate/disaggregate pragmas</column>
+            <column name="">(3) aggregate/disaggregate,  7742, user struct aggregate/disaggregate pragmas are applied</column>
+            <column name="">(4) array reshape,  7742, apply array reshape pragmas</column>
+            <column name="">(5) access patterns,  7848, array access pattern optmizations</column>
+            <column name="">, , </column>
+            <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
+            <column name="">(1) loop simplification,  7163, loop and instruction simplification</column>
+            <column name="">(2) parallelization,  7139, loops are unrolled or pipelined to meet performance targets</column>
+            <column name="">(3) array partition,  7124, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification,  7124, simplification of design after performance transformations</column>
+            <column name="">, , </column>
+            <column name="HW Transforms">, , After hardware transfomations</column>
+            <column name="">(1) lowering,  7182, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations,  7307, high level synthesis optimizations</column>
+        </table>
+    </item>
+    <item name="Instructions per Function for each Compilation Phase">
+        <hiertable>
+            <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
+            <rows>
+                <row id="0" col0="transformer_axi_top" col1="transformer_axi_top_z2.cpp:295" col2="36508" col3="6323" col4="7848" col5="7124" col6="7307">
+                    <row id="8" col0="linear_tokens" col1="transformer_axi_top_z2.cpp:84" col2="16620" col2_disp="16,620 (6 calls)" col3="3606" col3_disp="3,606 (6 calls)" col4="4776" col4_disp="4,776 (6 calls)" col5="4176" col5_disp="4,176 (6 calls)" col6="4236" col6_disp="4,236 (6 calls)">
+                        <row id="2" col0="load_weights&lt;512&gt;" col1="transformer_axi_top_z2.cpp:49" col2="9072" col2_disp="9,072 (12 calls)" col3="" col4="" col5="" col6=""/>
+                        <row id="5" col0="dot_par&lt;ap_fixed&lt;42, 18, (ap_q_mode)5, (ap_o_mode)3, 0&gt;, ap_fixed&lt;16, 6, (ap_q_mode)4, (ap_o_mode)0, 0&gt;, ap_fixed&lt;16, 2, (ap_q_mode)4, (ap_o_mode)0, 0&gt; &gt;" col1="transformer_axi_top_z2.cpp:66" col2="2526" col2_disp="2,526 (6 calls)" col3="426" col3_disp=" 426 (6 calls)" col4="342" col4_disp=" 342 (6 calls)" col5="246" col5_disp=" 246 (6 calls)" col6="258" col6_disp=" 258 (6 calls)"/>
+                    </row>
+                    <row id="1" col0="layernorm_tokens" col1="transformer_axi_top_z2.cpp:139" col2="11811" col2_disp="11,811 (3 calls)" col3="1122" col3_disp="1,122 (3 calls)" col4="1266" col4_disp="1,266 (3 calls)" col5="1254" col5_disp="1,254 (3 calls)" col6="1305" col6_disp="1,305 (3 calls)">
+                        <row id="6" col0="load_weights&lt;256&gt;" col1="transformer_axi_top_z2.cpp:49" col2="2268" col2_disp="2,268 (3 calls)" col3="" col4="" col5="" col6=""/>
+                    </row>
+                    <row id="9" col0="attention" col1="transformer_axi_top_z2.cpp:183" col2="3662" col3="935" col4="955" col5="846" col6="867">
+                        <row id="3" col0="dot_par&lt;ap_fixed&lt;40, 20, (ap_q_mode)5, (ap_o_mode)3, 0&gt;, ap_fixed&lt;16, 6, (ap_q_mode)4, (ap_o_mode)0, 0&gt;, ap_fixed&lt;16, 6, (ap_q_mode)4, (ap_o_mode)0, 0&gt; &gt;" col1="transformer_axi_top_z2.cpp:66" col2="421" col3="71" col4="57" col5="41" col6="43"/>
+                    </row>
+                    <row id="7" col0="residual_add" col1="transformer_axi_top_z2.cpp:277" col2="712" col2_disp="  712 (2 calls)" col3="74" col3_disp="  74 (2 calls)" col4="108" col4_disp=" 108 (2 calls)" col5="108" col5_disp=" 108 (2 calls)" col6="124" col6_disp=" 124 (2 calls)"/>
+                    <row id="4" col0="gelu_tokens" col1="transformer_axi_top_z2.cpp:255" col2="285" col3="32" col4="90" col5="90" col6="98"/>
+                </row>
+            </rows>
+            <notes/>
+        </hiertable>
+    </item>
+    <item name="Design Size Message Settings">
+        <table>
+            <keys size="3">Message Setting, Value, Description</keys>
+            <column name="config_compile -design_size_maximum_warning">100000, Show a warning when total design instructions exceeds this value</column>
+        </table>
+    </item>
+</design_size>

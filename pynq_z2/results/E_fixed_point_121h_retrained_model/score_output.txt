@@ -1,0 +1,42 @@
+python 3_score.py new_model
+model folder: new_model   threshold 0.906342 (logit 2.2698)
+validation 42 of 42 recordings scored
+test       41 of 41 recordings scored
+
+VALIDATION, alarm after 1 flagged window(s) in a row
+  windows      TP 151  FN 69  FP 36  TN 109564   (61.0 hours)
+  precision     80.75 %    sensitivity  68.64 %    specificity  99.97 %
+  seizures     6 of 6 detected    false alarms 22 = 0.36 per hour
+
+VALIDATION, alarm after 2 flagged window(s) in a row
+  windows      TP 133  FN 87  FP 9  TN 109591   (61.0 hours)
+  precision     93.66 %    sensitivity  60.45 %    specificity  99.99 %
+  seizures     6 of 6 detected    false alarms 4 = 0.07 per hour
+
+VALIDATION, alarm after 3 flagged window(s) in a row
+  windows      TP 119  FN 101  FP 4  TN 109596   (61.0 hours)
+  precision     96.75 %    sensitivity  54.09 %    specificity 100.00 %
+  seizures     6 of 6 detected    false alarms 1 = 0.02 per hour
+
+Rule chosen on validation (most seizures found, then fewest false alarms): 3 in a row
+
+TEST, original system (1 window)
+  windows      TP 94  FN 14  FP 234  TN 108677   (60.6 hours)
+  precision     28.66 %    sensitivity  87.04 %    specificity  99.79 %
+  seizures     3 of 3 detected    false alarms 54 = 0.89 per hour
+
+TEST, with the chosen rule (3 in a row)
+  windows      TP 86  FN 22  FP 126  TN 108785   (60.6 hours)
+  precision     40.57 %    sensitivity  79.63 %    specificity  99.88 %
+  seizures     3 of 3 detected    false alarms 11 = 0.18 per hour
+
+Kaggle (float) vs FPGA fixed-point on the PC: 83 recordings, largest score difference 0.5626, different decisions 1 of 218839 windows
+board check  chb01_03.edf   1799 windows, largest score difference 0.0020, different decisions 0
+board check  chb01_15.edf   1799 windows, largest score difference 0.0107, different decisions 0
+board check  chb01_16.edf   1799 windows, largest score difference 0.0020, different decisions 0
+board check  chb01_18.edf   1799 windows, largest score difference 0.0049, different decisions 0
+board check  chb02_16+.edf  1799 windows, largest score difference 0.0020, different decisions 0
+board check  chb03_02.edf   1799 windows, largest score difference 0.0029, different decisions 0
+board check  chb03_36.edf   1799 windows, largest score difference 0.0059, different decisions 0
+board check  chb05_06.edf   1799 windows, largest score difference 0.0029, different decisions 0
+board check  chb05_16.edf   1799 windows, largest score difference 0.0020, different decisions 0

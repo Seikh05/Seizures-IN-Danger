@@ -1,0 +1,20 @@
+{
+  "preprocessing": "log10, then per-cell standardise with stats fit on the 856 train windows (ddof=0)",
+  "norm_first": true,
+  "final_layernorm": "after mean pooling",
+  "activation": "gelu (erf)",
+  "threshold": 0.9630248546600342,
+  "confusion_float": [
+    [
+      109,
+      1
+    ],
+    [
+      0,
+      74
+    ]
+  ],
+  "logit_min": -6.925395685712921,
+  "logit_max": 5.993902795688912,
+  "gelu_tanh_vs_erf_max_logit_delta": 0.002993714747261955
+}

@@ -1,0 +1,6 @@
+5120 samples, 256.0 Hz, gap 3.91 ms average, 5.69 ms worst
+range 1.426 to 1.857 V (must stay inside 0 to 3.3 V)
+delta   63.6 %
+theta   22.2 %
+alpha    3.9 %
+beta    10.3 %

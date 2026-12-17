@@ -1,0 +1,19 @@
+INFO: [SIM 2] *************** CSIM start ***************
+   Compiling ../../../../../../Users/91955/Downloads/eeg-transformer-hls/hls_project/transformer_axi_top_z2.cpp in release mode
+   Generating csim.exe
+weights  : 602369 values, max |w| = 1.039411
+datapath : FIXED point
+windows  : 184
+
+
+logit RMS error vs golden : 2.501e-03
+worst  error vs golden    : 2.040e-02  (window 89)
+decision flips            : 0 of 184
+
+kernel    confusion [[TN,FP],[FN,TP]] = [[109,1],[0,74]]
+reference confusion [[TN,FP],[FN,TP]] = [[109,1],[0,74]]
+expected  confusion [[TN,FP],[FN,TP]] = [[109,1],[0,74]]
+
+PASS - fixed point reproduces the float confusion matrix
+INFO: [SIM 1] CSim done with 0 errors.
+INFO: [SIM 3] *************** CSIM finish ***************

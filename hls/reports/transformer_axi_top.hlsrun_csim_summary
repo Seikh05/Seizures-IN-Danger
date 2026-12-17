@@ -1,0 +1,156 @@
+<ENTRY>
+{
+ "thisFile": "C:/eeg_ws\\eeg_transformer\\transformer_axi_top\\transformer_axi_top.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "12/12/26 15:42:36",
+ "timestampMillis": "1797070356305",
+ "buildStep": {
+  "cmdId": "b06f497b-625c-48bb-a02a-8fb9f5e0d1b3",
+  "name": "vitis-run",
+  "logFile": "C:/eeg_ws\\eeg_transformer\\transformer_axi_top\\logs\\transformer_axi_top.steps.log",
+  "commandLine": "C:/AMDDesignTools/2025.2/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --csim --config C:\\eeg_ws\\eeg_transformer\\hls_config.cfg --work_dir transformer_axi_top ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "C:\\eeg_ws\\eeg_transformer\\hls_config.cfg",
+   "--work_dir",
+   "transformer_axi_top"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\eeg_ws\\eeg_transformer"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/12/26 15:42:36",
+ "timestampMillis": "1797070356306",
+ "status": {
+  "cmdId": "b06f497b-625c-48bb-a02a-8fb9f5e0d1b3",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "12/12/26 15:42:45",
+ "timestampMillis": "1797070365048",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "transformer_axi_top",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Users\\91955\\Downloads\\eeg-transformer-hls\\hls_project\\transformer_axi_top_z2.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2025.2"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "12/12/26 15:42:45",
+ "timestampMillis": "1797070365049",
+ "buildStep": {
+  "cmdId": "ee91e982-bc5e-4e65-b394-15db96195265",
+  "name": "",
+  "logFile": "C:/eeg_ws\\eeg_transformer\\transformer_axi_top\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\eeg_ws\\eeg_transformer"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/12/26 15:42:45",
+ "timestampMillis": "1797070365050",
+ "status": {
+  "cmdId": "ee91e982-bc5e-4e65-b394-15db96195265",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/12/26 16:09:44",
+ "timestampMillis": "1797071984508",
+ "status": {
+  "cmdId": "ee91e982-bc5e-4e65-b394-15db96195265",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/12/26 16:09:44",
+ "timestampMillis": "1797071984903",
+ "status": {
+  "cmdId": "b06f497b-625c-48bb-a02a-8fb9f5e0d1b3",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/12/26 16:09:44",
+ "timestampMillis": "1797071984908",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/12/26 16:09:44",
+ "timestampMillis": "1797071984910",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

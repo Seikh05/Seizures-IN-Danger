@@ -1,0 +1,25 @@
+Best epoch 10, threshold 0.906342 (logit 2.2698), alarm after 3 window(s) in a row
+
+VALIDATION, alarm after 1 flagged window(s) in a row
+  windows      TP 152  FN 68  FP 36  TN 109564   (61.0 hours)
+  precision  80.85 %   sensitivity  69.09 %   specificity  99.97 %
+  seizures   6 of 6 detected   false alarms 22 = 0.36 per hour
+VALIDATION, alarm after 2 flagged window(s) in a row
+  windows      TP 134  FN 86  FP 9  TN 109591   (61.0 hours)
+  precision  93.71 %   sensitivity  60.91 %   specificity  99.99 %
+  seizures   6 of 6 detected   false alarms 4 = 0.07 per hour
+VALIDATION, alarm after 3 flagged window(s) in a row
+  windows      TP 119  FN 101  FP 4  TN 109596   (61.0 hours)
+  precision  96.75 %   sensitivity  54.09 %   specificity 100.00 %
+  seizures   6 of 6 detected   false alarms 1 = 0.02 per hour
+  (current FPGA model on validation: 8.93 false alarms per hour)
+
+TEST, 1 window
+  windows      TP 94  FN 14  FP 234  TN 108677   (60.6 hours)
+  precision  28.66 %   sensitivity  87.04 %   specificity  99.79 %
+  seizures   3 of 3 detected   false alarms 54 = 0.89 per hour
+TEST, with the rule chosen on validation (3 in a row)
+  windows      TP 86  FN 22  FP 126  TN 108785   (60.6 hours)
+  precision  40.57 %   sensitivity  79.63 %   specificity  99.88 %
+  seizures   3 of 3 detected   false alarms 11 = 0.18 per hour
+  (current FPGA model on test: 13.88 false alarms per hour, precision 2.65 %)

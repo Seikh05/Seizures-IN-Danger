@@ -1,0 +1,8 @@
+decisions            29 (one every 2 s)
+sampling             256.00 Hz, gap 3.91 ms average, 14.07 ms worst, 7 gaps over 7.8 ms
+wavelet on ARM       475.9 ms mean, 620.1 ms worst (23 channels)
+FPGA Transformer     27.01 ms mean, 27.20 ms worst
+last sample->decision 505.4 ms mean, 649.2 ms worst (limit 2000 ms)
+kept up with real time: YES
+windows flagged      10 of 29   (single channel copied to 23 inputs: NOT a medical result)
+clipped windows      4

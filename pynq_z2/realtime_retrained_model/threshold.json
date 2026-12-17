@@ -1,0 +1,15 @@
+{
+  "threshold": 0.9063416912442429,
+  "logit_cut": 2.269763231277466,
+  "alarm_rule": 3,
+  "best_epoch": 10,
+  "validation_ap": 0.7648920075323725,
+  "chosen_on": "validation recordings only",
+  "settings": {
+    "NORMAL_PER_EPOCH": 100000,
+    "SEIZURE_RATIO": 20,
+    "LR": 0.0002656583016251732,
+    "BATCH": 32,
+    "SEED": 42
+  }
+}
