@@ -8,7 +8,7 @@ Genus converts synthesizable Verilog RTL into a gate-level netlist for a target 
 | --- | --- |
 | [`run.tcl`](run.tcl) | This folder. It sets the clock and runs the Genus commands. |
 | [Exported HLS IP ZIP](../../hls/exported_ip/xilinx_com_hls_transformer_axi_top_1_0.zip) | The repository. The script extracts the Verilog and memory initialization files automatically. |
-| SCL 180 nm standard-cell Liberty file (`.lib`) | Use the path supplied by your lab for its SCL 180 nm PDK. Set `SCL180_LIB` to the absolute path of the standard-cell library for the process, voltage and temperature corner you want to characterize. Keep the PDK files in the lab environment. |
+| SCL 180 nm standard-cell Liberty file (`.lib`) | The default is the lab's FS120 6M1L slow-corner library shown below. Set `SCL180_LIB` to override it for a different workstation or corner. |
 | Licensed Genus Common UI and `unzip` | Your Linux workstation. Both commands must be on your `PATH`. |
 
 The simulation workload and trained weights are used later for functional verification and activity-based power analysis. This script works from the hardware description and the library.
@@ -27,12 +27,16 @@ The simulation workload and trained weights are used later for functional verifi
 
 ## Run it
 
-From the repository root, use Bash and replace the placeholder with the actual path to your lab's SCL 180 nm Liberty file. Use `SCL180_LIB` in place of the previous `LIB` variable.
+The default library path comes from the lab SoC flow. Use it on machines where that path is readable.
+
+```text
+/home/edcsd11/SCL_PDK/scl180/stdcell/fs120/6M1L/liberty/lib_flow_ss/tsl18fs120_scl_ss.lib
+```
+
+The EEG dot-product baseline uses a single standard-cell corner for synthesis. The SoC pad libraries and fast hold corner are outside the scope of this run. From the repository root, run the following in Bash.
 
 ```bash
 cd asic/genus
-export SCL180_LIB=/absolute/path/to/lab_supplied_scl180_standard_cells.lib
-test -r "$SCL180_LIB" && echo "Library readable"
 set -o pipefail
 MODE=dot PERIOD_NS=20 genus -files run.tcl 2>&1 | tee dot20.log
 MODE=audit PERIOD_NS=20 genus -files run.tcl 2>&1 | tee audit.log

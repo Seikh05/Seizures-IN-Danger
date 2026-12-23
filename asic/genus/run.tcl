@@ -1,19 +1,22 @@
 # Cadence Genus Common UI synthesis for SCL 180 nm.
 # Run from asic/genus on Linux with unzip on PATH.
-# export SCL180_LIB=/absolute/path/to/lab_supplied_scl180_standard_cells.lib
+# Set SCL180_LIB to override the lab's default FS120 slow-corner library.
 # MODE=dot PERIOD_NS=20 genus -files run.tcl
 # MODE=audit PERIOD_NS=20 genus -files run.tcl
 # Exploratory constraints only. Validate time units, I/O drive/load and timing coverage.
 # Power is vectorless, pre-layout. Do not treat it as measured power.
 set base [file dirname [file normalize [info script]]]
-foreach key {MODE SCL180_LIB PERIOD_NS} {
+foreach key {MODE PERIOD_NS} {
     if {![info exists ::env($key)]} {error "Missing environment variable $key"}
 }
 set mode $::env(MODE)
 if {$mode ni {dot audit}} {error "Use dot or audit. Full mapping requires portable floating-point IP and memory review."}
-set lib [file normalize $::env(SCL180_LIB)]
+set lib /home/edcsd11/SCL_PDK/scl180/stdcell/fs120/6M1L/liberty/lib_flow_ss/tsl18fs120_scl_ss.lib
+if {[info exists ::env(SCL180_LIB)] && $::env(SCL180_LIB) ne ""} {
+    set lib [file normalize $::env(SCL180_LIB)]
+}
 if {![file isfile $lib] || ![file readable $lib]} {
-    error "SCL180_LIB must point to a readable SCL 180 nm standard-cell Liberty file: $lib"
+    error "Cannot read SCL 180 nm Liberty file: $lib. Set SCL180_LIB to the correct lab path."
 }
 set period $::env(PERIOD_NS)
 if {![regexp {^[0-9]+([.][0-9]+)?$} $period] || $period <= 0} {error "Bad period"}
