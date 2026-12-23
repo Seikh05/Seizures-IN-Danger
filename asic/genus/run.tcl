@@ -1,21 +1,30 @@
-# Cadence Genus Common UI on Linux. Run from asic/genus with unzip on PATH.
-# export LIB=/absolute/path/to/standard_cells.lib
+# Cadence Genus Common UI synthesis for SCL 180 nm.
+# Run from asic/genus on Linux with unzip on PATH.
+# export SCL180_LIB=/absolute/path/to/lab_supplied_scl180_standard_cells.lib
 # MODE=dot PERIOD_NS=20 genus -files run.tcl
 # MODE=audit PERIOD_NS=20 genus -files run.tcl
 # Exploratory constraints only. Validate time units, I/O drive/load and timing coverage.
 # Power is vectorless, pre-layout. Do not treat it as measured power.
 set base [file dirname [file normalize [info script]]]
-foreach key {MODE LIB PERIOD_NS} {
+foreach key {MODE SCL180_LIB PERIOD_NS} {
     if {![info exists ::env($key)]} {error "Missing environment variable $key"}
 }
 set mode $::env(MODE)
 if {$mode ni {dot audit}} {error "Use dot or audit. Full mapping requires portable floating-point IP and memory review."}
-set lib [file normalize $::env(LIB)]
-if {![file isfile $lib] || ![file readable $lib]} {error "Missing Liberty file $lib"}
+set lib [file normalize $::env(SCL180_LIB)]
+if {![file isfile $lib] || ![file readable $lib]} {
+    error "SCL180_LIB must point to a readable SCL 180 nm standard-cell Liberty file: $lib"
+}
 set period $::env(PERIOD_NS)
 if {![regexp {^[0-9]+([.][0-9]+)?$} $period] || $period <= 0} {error "Bad period"}
 set out [file join $base results $mode-$period]
 file mkdir $out
+set run_info [open [file join $out run_info.txt] w]
+puts $run_info "Target process: SCL 180 nm"
+puts $run_info "Liberty file: $lib"
+puts $run_info "Mode: $mode"
+if {$mode eq "dot"} {puts $run_info "Requested clock period (ns): $period"}
+close $run_info
 set archive [file normalize [file join $base .. .. hls exported_ip xilinx_com_hls_transformer_axi_top_1_0.zip]]
 if {![file isfile $archive]} {error "Missing project IP archive $archive"}
 set rtl [file join $out rtl]

@@ -1,4 +1,4 @@
-# Cadence Genus synthesis on Linux
+# Cadence Genus synthesis for SCL 180 nm
 
 Genus converts synthesizable Verilog RTL into a gate-level netlist for a target ASIC process. It uses a Liberty library to select standard cells such as logic gates and flip-flops, then optimizes the mapped design against the clock and I/O timing constraints. In this project, the Verilog comes from our Vitis HLS export for the PYNQ-Z2 accelerator. The Liberty file determines which ASIC cells Genus can use and supplies their area, timing and power characteristics.
 
@@ -8,7 +8,7 @@ Genus converts synthesizable Verilog RTL into a gate-level netlist for a target 
 | --- | --- |
 | [`run.tcl`](run.tcl) | This folder. It sets the clock and runs the Genus commands. |
 | [Exported HLS IP ZIP](../../hls/exported_ip/xilinx_com_hls_transformer_axi_top_1_0.zip) | The repository. The script extracts the Verilog and memory initialization files automatically. |
-| Standard-cell Liberty file (`.lib`) | Your target PDK. Set `LIB` to its absolute path. For IHP SG13G2, an example is `sg13g2_stdcell_typ_1p20V_25C.lib`. For SCL 180 nm, use the library supplied by your lab. |
+| SCL 180 nm standard-cell Liberty file (`.lib`) | Use the path supplied by your lab for its SCL 180 nm PDK. Set `SCL180_LIB` to the absolute path of the standard-cell library for the process, voltage and temperature corner you want to characterize. Keep the PDK files in the lab environment. |
 | Licensed Genus Common UI and `unzip` | Your Linux workstation. Both commands must be on your `PATH`. |
 
 The simulation workload and trained weights are used later for functional verification and activity-based power analysis. This script works from the hardware description and the library.
@@ -27,12 +27,12 @@ The simulation workload and trained weights are used later for functional verifi
 
 ## Run it
 
-From the repository root, use Bash and substitute your library path.
+From the repository root, use Bash and replace the placeholder with the actual path to your lab's SCL 180 nm Liberty file. Use `SCL180_LIB` in place of the previous `LIB` variable.
 
 ```bash
 cd asic/genus
-export LIB=/absolute/path/to/standard_cells.lib
-test -r "$LIB" && echo "Library readable"
+export SCL180_LIB=/absolute/path/to/lab_supplied_scl180_standard_cells.lib
+test -r "$SCL180_LIB" && echo "Library readable"
 set -o pipefail
 MODE=dot PERIOD_NS=20 genus -files run.tcl 2>&1 | tee dot20.log
 MODE=audit PERIOD_NS=20 genus -files run.tcl 2>&1 | tee audit.log
@@ -47,6 +47,7 @@ The 50 MHz dot-product run writes to `results/dot-20/`. Runs at the same period 
 
 | File | What to look for |
 | --- | --- |
+| `run_info.txt` | The Liberty file used for the run, the mode and the requested clock period for dot-product synthesis. The library identifies the corner used for reporting. |
 | `unresolved.rpt` | Missing modules or black boxes. Check this before interpreting mapped results. |
 | `constraints.rpt` | Timing constraint coverage. Check for unconstrained paths and confirm the timing units. |
 | `area.rpt` | Total mapped standard-cell area for the synthesized block. A routed footprint also requires space for wiring, clock distribution, macros and power infrastructure as applicable. |
