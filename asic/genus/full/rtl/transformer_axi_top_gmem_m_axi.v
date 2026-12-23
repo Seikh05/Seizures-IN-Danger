@@ -622,6 +622,11 @@ endmodule
 
     // ===================================================================
     // start of RDATA PREPROCESSOR
+    localparam
+        TOTAL_SPLIT  = (USER_DATA_ALIGN < BUS_DATA_WIDTH) ? (BUS_DATA_WIDTH / USER_DATA_ALIGN) : 2,
+        SPLIT_ALIGN  = log2(TOTAL_SPLIT),
+        TOTAL_PADS   = (USER_DATA_ALIGN > BUS_DATA_WIDTH) ? (USER_DATA_ALIGN / BUS_DATA_WIDTH) : 2,
+        PAD_ALIGN    = log2(TOTAL_PADS);
     genvar i;
     generate
     if (USER_DATA_ALIGN == BUS_DATA_WIDTH) begin :  bus_equal_gen 
@@ -634,10 +639,6 @@ endmodule
         assign local_AXI_RREADY = in_HLS_RREADY;
     end
     else if (USER_DATA_ALIGN < BUS_DATA_WIDTH) begin : bus_wide_gen
-
-        localparam
-            TOTAL_SPLIT  = BUS_DATA_WIDTH / USER_DATA_ALIGN,
-            SPLIT_ALIGN  = log2(TOTAL_SPLIT);
 
         wire [BUS_ADDR_ALIGN-1:0]   tmp_addr_end;
         wire                        offset_full_n;
@@ -817,10 +818,6 @@ endmodule
         
     end
     else begin : bus_narrow_gen
-        localparam
-            TOTAL_PADS      = USER_DATA_ALIGN / BUS_DATA_WIDTH,
-            PAD_ALIGN       = log2(TOTAL_PADS);
-
         reg  [USER_DATA_WIDTH-1:0]  data_buf;
         reg                         data_valid;
         reg  [PAD_ALIGN:0]          data_nvalid;
@@ -1235,6 +1232,14 @@ endmodule
         .if_num_data_valid ());
     // ===================================================================
     // start of WDATA PREPROCESSOR
+    localparam
+        TOTAL_PADS        = (USER_DATA_ALIGN < BUS_DATA_WIDTH) ? (BUS_DATA_WIDTH / USER_DATA_ALIGN) : 2,
+        PAD_ALIGN         = log2(TOTAL_PADS),
+        TOTAL_SPLIT       = (USER_DATA_ALIGN > BUS_DATA_WIDTH) ? (USER_DATA_ALIGN / BUS_DATA_WIDTH) : 2,
+        SPLIT_ALIGN       = log2(TOTAL_SPLIT),
+        BEAT_LEN_WIDTH    = USER_LEN_WIDTH - BUS_ADDR_ALIGN,
+        OFFSET_PACK_WIDTH = 2*PAD_ALIGN+BEAT_LEN_WIDTH,
+        WBUFF_IN_DEPTH    = (USER_DATA_ALIGN < BUS_DATA_WIDTH) ? (MAX_WRITE_BURST_LENGTH * TOTAL_PADS) : max(MAX_WRITE_BURST_LENGTH/TOTAL_SPLIT, 1);
     genvar i;
     generate
     if (USER_DATA_ALIGN == BUS_DATA_WIDTH) begin : bus_equal_gen
@@ -1245,13 +1250,6 @@ endmodule
         assign wreq_ready       = 1'b1;
     end
     else if (USER_DATA_ALIGN < BUS_DATA_WIDTH) begin : bus_wide_gen
-        localparam
-            TOTAL_PADS        = BUS_DATA_WIDTH / USER_DATA_ALIGN,
-            PAD_ALIGN         = log2(TOTAL_PADS),
-            BEAT_LEN_WIDTH    = USER_LEN_WIDTH - BUS_ADDR_ALIGN,
-            OFFSET_PACK_WIDTH = 2*PAD_ALIGN+BEAT_LEN_WIDTH,
-            WBUFF_IN_DEPTH    = MAX_WRITE_BURST_LENGTH * TOTAL_PADS;
-
         wire [BUS_ADDR_ALIGN-1:0]    tmp_addr_end;
         wire                         offset_full_n;
         wire                         offset_write;
@@ -1491,12 +1489,6 @@ endmodule
 
     end
     else begin : bus_narrow_gen
-        localparam
-            TOTAL_SPLIT       = USER_DATA_ALIGN / BUS_DATA_WIDTH,
-            SPLIT_ALIGN       = log2(TOTAL_SPLIT),
-            BEAT_LEN_WIDTH    = USER_LEN_WIDTH - BUS_ADDR_ALIGN,
-            WBUFF_IN_DEPTH    = max(MAX_WRITE_BURST_LENGTH/TOTAL_SPLIT, 1);
-
         wire                       offset_full_n;
         wire                       offset_write;
         wire                       offset_valid;
