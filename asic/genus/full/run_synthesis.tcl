@@ -35,8 +35,7 @@ set required_modules {
     transformer_axi_top_fpext_32ns_64_2_no_dsp_1_ip
     transformer_axi_top_fsqrt_32ns_32ns_32_16_no_dsp_1_ip
 }
-# Check definitions before mapping. The HLS export contains wrappers for these
-# IPs. Their portable implementations must be supplied in rtl/ as Verilog.
+# Check that the six portable operator implementations are in the source list.
 set missing {}
 foreach module $required_modules {
     set pattern [format {(?m)^\s*(\(\*.*?\*\)\s*)?module\s+%s\M} $module]
