@@ -452,18 +452,6 @@ endmodule
     output wire [USER_RFIFONUM_WIDTH-1:0] out_HLS_RFIFONUM
 );
 
-//------------------------Parameter----------------------
-    localparam
-        USER_DATA_WIDTH = calc_data_width(USER_DW),
-        USER_DATA_ALIGN = USER_DATA_WIDTH,
-        USER_ADDR_ALIGN = log2(USER_DATA_WIDTH/8),
-        RREQ_PACK_WIDTH = USER_AW + USER_LEN_WIDTH,
-        BUS_ADDR_ALIGN  = log2(BUS_DATA_WIDTH/8),
-        // rdata buffer size 
-        RBUFF_DEPTH     = NUM_READ_OUTSTANDING * MAX_READ_BURST_LENGTH,
-        PREFERRED_IMPL  = (RBUFF_DEPTH <= 32) ? "shiftreg" : BUFFER_IMPL,
-        TARGET_ADDR     = C_TARGET_ADDR & (32'hffffffff << USER_ADDR_ALIGN);
-
 //------------------------Task and function--------------
     function integer calc_data_width;
         input integer x;
@@ -488,6 +476,18 @@ endmodule
         log2 = n;
     end
     endfunction
+
+//------------------------Parameter----------------------
+    localparam
+        USER_DATA_WIDTH = calc_data_width(USER_DW),
+        USER_DATA_ALIGN = USER_DATA_WIDTH,
+        USER_ADDR_ALIGN = log2(USER_DATA_WIDTH/8),
+        RREQ_PACK_WIDTH = USER_AW + USER_LEN_WIDTH,
+        BUS_ADDR_ALIGN  = log2(BUS_DATA_WIDTH/8),
+        // rdata buffer size 
+        RBUFF_DEPTH     = NUM_READ_OUTSTANDING * MAX_READ_BURST_LENGTH,
+        PREFERRED_IMPL  = (RBUFF_DEPTH <= 32) ? "shiftreg" : BUFFER_IMPL,
+        TARGET_ADDR     = C_TARGET_ADDR & (32'hffffffff << USER_ADDR_ALIGN);
 
 //------------------------Local signal-------------------
     wire                           next_rreq;
@@ -622,6 +622,7 @@ endmodule
 
     // ===================================================================
     // start of RDATA PREPROCESSOR
+    genvar i;
     generate
     if (USER_DATA_ALIGN == BUS_DATA_WIDTH) begin :  bus_equal_gen 
 
@@ -872,7 +873,6 @@ endmodule
             end
         end
 
-        genvar  i;
         for (i = 0; i < TOTAL_PADS; i = i + 1) begin : data_gen
             always @(posedge ACLK)
             begin
@@ -968,21 +968,6 @@ endmodule
     input  wire                        in_HLS_BREADY
 );
 
-//------------------------Parameter----------------------
-    localparam
-        USER_DATA_WIDTH = calc_data_width(USER_DW),
-        USER_DATA_BYTES = USER_DATA_WIDTH / 8,
-        USER_DATA_ALIGN = USER_DATA_WIDTH,
-        USER_ADDR_ALIGN = log2(USER_DATA_BYTES),
-        WREQ_PACK_WIDTH = USER_AW + USER_LEN_WIDTH,
-        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
-        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES),
-        // wdata buffer size
-        WBUFF_DEPTH     = (USER_DATA_ALIGN == BUS_DATA_WIDTH) ? 2 * MAX_WRITE_BURST_LENGTH : MAX_WRITE_BURST_LENGTH,
-        PREFERRED_IMPL  = (WBUFF_DEPTH <= 32) ? "shiftreg" : BUFFER_IMPL,
-        BURST_LEN_WIDTH = max(log2(WBUFF_DEPTH + 1), 8),
-        TARGET_ADDR     = C_TARGET_ADDR & (32'hffffffff << USER_ADDR_ALIGN);
-
 //------------------------Task and function--------------
 
     function integer max;
@@ -1016,6 +1001,21 @@ endmodule
         log2 = n;
     end
     endfunction
+
+//------------------------Parameter----------------------
+    localparam
+        USER_DATA_WIDTH = calc_data_width(USER_DW),
+        USER_DATA_BYTES = USER_DATA_WIDTH / 8,
+        USER_DATA_ALIGN = USER_DATA_WIDTH,
+        USER_ADDR_ALIGN = log2(USER_DATA_BYTES),
+        WREQ_PACK_WIDTH = USER_AW + USER_LEN_WIDTH,
+        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
+        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES),
+        // wdata buffer size
+        WBUFF_DEPTH     = (USER_DATA_ALIGN == BUS_DATA_WIDTH) ? 2 * MAX_WRITE_BURST_LENGTH : MAX_WRITE_BURST_LENGTH,
+        PREFERRED_IMPL  = (WBUFF_DEPTH <= 32) ? "shiftreg" : BUFFER_IMPL,
+        BURST_LEN_WIDTH = max(log2(WBUFF_DEPTH + 1), 8),
+        TARGET_ADDR     = C_TARGET_ADDR & (32'hffffffff << USER_ADDR_ALIGN);
 
 //------------------------Local signal-------------------
     wire                                next_wreq;
@@ -1235,6 +1235,7 @@ endmodule
         .if_num_data_valid ());
     // ===================================================================
     // start of WDATA PREPROCESSOR
+    genvar i;
     generate
     if (USER_DATA_ALIGN == BUS_DATA_WIDTH) begin : bus_equal_gen
         assign local_AXI_WDATA  = in_HLS_WDATA;
@@ -1250,18 +1251,6 @@ endmodule
             BEAT_LEN_WIDTH    = USER_LEN_WIDTH - BUS_ADDR_ALIGN,
             OFFSET_PACK_WIDTH = 2*PAD_ALIGN+BEAT_LEN_WIDTH,
             WBUFF_IN_DEPTH    = MAX_WRITE_BURST_LENGTH * TOTAL_PADS;
-
-        function [TOTAL_PADS-1:0]   decoder;
-            input [PAD_ALIGN-1:0]   din;
-            reg  [TOTAL_PADS-1:0]   dout;
-            integer i;
-        begin
-            // A parameter-bounded loop lets synthesis unroll the mask.
-            for (i = 0; i < TOTAL_PADS; i = i + 1)
-                dout[i] = (i < din);
-            decoder = dout;
-        end
-        endfunction
 
         wire [BUS_ADDR_ALIGN-1:0]    tmp_addr_end;
         wire                         offset_full_n;
@@ -1374,8 +1363,8 @@ endmodule
 
         assign next_pad         = local_HLS_WREADY && local_HLS_WVALID;
         assign last_pad         = (last_beat) ? pad_oh[TOTAL_PADS-tail_offset-1] : pad_oh[TOTAL_PADS-1];
-        assign head_pad_sel     = decoder(head_offset);
-        assign tail_pad_sel     = decoder(tail_offset);
+        assign head_pad_sel     = ~({TOTAL_PADS{1'b1}} << head_offset);
+        assign tail_pad_sel     = ~({TOTAL_PADS{1'b1}} << tail_offset);
 
         always @(posedge ACLK)
         begin
@@ -1458,7 +1447,6 @@ endmodule
             end
         end
 
-        genvar  i;
         for (i = 0; i < TOTAL_PADS; i = i + 1) begin : data_gen
             assign add_head[i] = head_pad_sel[i] && first_beat;
             assign add_tail[i] = tail_pad_sel[i] && last_beat;
@@ -1761,11 +1749,6 @@ endmodule
     input  wire [NUM_READ_PORTS-1:0]       in_BURST_RREADY
 );
 
-//------------------------Parameter----------------------
-    localparam
-        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
-        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES);
-
 //------------------------Task and function--------------
     function integer log2;
         input integer x;
@@ -1780,6 +1763,11 @@ endmodule
         log2 = n;
     end
     endfunction
+
+//------------------------Parameter----------------------
+    localparam
+        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
+        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES);
 
     function [NUM_READ_PORTS-1:0] bit_set;
         input [C_M_AXI_ID_WIDTH-1:0] idx;
@@ -2030,10 +2018,6 @@ endmodule
     output wire [NUM_WRITE_PORTS-1:0]       out_BURST_WREADY
 );
 
-//------------------------Parameter----------------------
-    localparam
-        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
-        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES);
 //------------------------Task and function--------------
     function integer log2;
         input integer x;
@@ -2048,6 +2032,11 @@ endmodule
         log2 = n;
     end
     endfunction
+
+//------------------------Parameter----------------------
+    localparam
+        BUS_DATA_BYTES  = BUS_DATA_WIDTH / 8,
+        BUS_ADDR_ALIGN  = log2(BUS_DATA_BYTES);
 
     function [NUM_WRITE_PORTS-1:0] bit_set;
         input [C_M_AXI_ID_WIDTH-1:0] idx;
@@ -2374,13 +2363,6 @@ endmodule
     output wire                  out_CTRL_VALID,
     input  wire [NUM_PORTS-1:0]  in_CTRL_READY
 );
-//------------------------Parameter----------------------
-    localparam
-        PACK_WIDTH      = ID_WIDTH+ADDR_WIDTH+LEN_WIDTH,
-        DATA_BYTES      = DATA_WIDTH / 8,
-        ADDR_ALIGN      = log2(DATA_BYTES),
-        BOUNDARY_BEATS  = {12-ADDR_ALIGN{1'b1}},
-        NUM_BEAT_WIDTH  = log2(MAX_BURST_LEN);
 //------------------------Task and function--------------
     function integer log2;
         input integer x;
@@ -2395,6 +2377,13 @@ endmodule
             log2 = n;
         end
     endfunction
+//------------------------Parameter----------------------
+    localparam
+        PACK_WIDTH      = ID_WIDTH+ADDR_WIDTH+LEN_WIDTH,
+        DATA_BYTES      = DATA_WIDTH / 8,
+        ADDR_ALIGN      = log2(DATA_BYTES),
+        BOUNDARY_BEATS  = {12-ADDR_ALIGN{1'b1}},
+        NUM_BEAT_WIDTH  = log2(MAX_BURST_LEN);
 //------------------------Local signal-------------------
     wire [PACK_WIDTH-1:0]       req_pack_in;
     wire [PACK_WIDTH-1:0]       req_pack_out;
@@ -2886,13 +2875,6 @@ endmodule
     output wire                  out_CTRL_VALID,
     input  wire [NUM_PORTS-1:0]  in_CTRL_READY
 );
-//------------------------Parameter----------------------
-    localparam
-        PACK_WIDTH      = ID_WIDTH+ADDR_WIDTH+LEN_WIDTH,
-        DATA_BYTES      = DATA_WIDTH / 8,
-        ADDR_ALIGN      = log2(DATA_BYTES),
-        BOUNDARY_BEATS  = {12-ADDR_ALIGN{1'b1}},
-        NUM_BEAT_WIDTH  = log2(MAX_BURST_LEN);
 //------------------------Task and function--------------
     function integer log2;
         input integer x;
@@ -2907,6 +2889,13 @@ endmodule
             log2 = n;
         end
     endfunction
+//------------------------Parameter----------------------
+    localparam
+        PACK_WIDTH      = ID_WIDTH+ADDR_WIDTH+LEN_WIDTH,
+        DATA_BYTES      = DATA_WIDTH / 8,
+        ADDR_ALIGN      = log2(DATA_BYTES),
+        BOUNDARY_BEATS  = {12-ADDR_ALIGN{1'b1}},
+        NUM_BEAT_WIDTH  = log2(MAX_BURST_LEN);
 //------------------------Local signal-------------------
     wire [PACK_WIDTH-1:0]       req_pack_in;
     wire [PACK_WIDTH-1:0]       req_pack_out;
@@ -3330,6 +3319,7 @@ endmodule
     end
     endfunction
 //------------------------Local signal-------------------
+    genvar                      idx;
     wire                        local_AXI_WREADY;
     reg  [ID_WIDTH-1 : 0]       local_BUS_WID;
     reg  [DATA_WIDTH-1 : 0]     local_BUS_WDATA;
@@ -3402,8 +3392,7 @@ endmodule
         assign local_BURST_AWVALID = local_BURST_WVALID && ~burst_handling;
     end
     // conservative mode
-    else begin
-        genvar                     idx;
+    else begin : conservative_gen
         wire [NUM_PORTS-1:0]       burst_ready;
         wire [NUM_PORTS-1:0]       burst_valid;
         wire [NUM_PORTS-1:0]       burst_write;
