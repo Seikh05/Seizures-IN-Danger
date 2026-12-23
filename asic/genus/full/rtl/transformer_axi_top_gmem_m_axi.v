@@ -1256,9 +1256,9 @@ endmodule
             reg  [TOTAL_PADS-1:0]   dout;
             integer i;
         begin
-            dout = {TOTAL_PADS{1'b0}};
-            for (i = 0; i < din; i = i + 1)
-                dout[i] = 1'b1;
+            // A parameter-bounded loop lets synthesis unroll the mask.
+            for (i = 0; i < TOTAL_PADS; i = i + 1)
+                dout[i] = (i < din);
             decoder = dout;
         end
         endfunction
